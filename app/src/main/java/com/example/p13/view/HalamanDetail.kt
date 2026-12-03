@@ -92,3 +92,63 @@ fun DetailSiswaScreen(
         }
     }
 }
+
+@Composable
+fun DetailSiswaBody(
+    statusUIDetail: StatusUIDetail,
+    onDelete: () -> Unit,
+    modifier: Modifier = Modifier,
+    onRetry: () -> Unit = {}
+) {
+    Column(
+        modifier = modifier.padding(
+            dimensionResource(id = R.dimen.padding_medium)
+        ),
+        verticalArrangement = Arrangement.spacedBy(
+            dimensionResource(id = R.dimen.padding_medium)
+        )
+    ) {
+        var deleteConfirmationRequired by rememberSaveable {
+            mutableStateOf(false)
+        }
+
+        when (statusUIDetail) {
+            is StatusUIDetail.Loading -> {
+                CircularProgressIndicator()
+            }
+
+            is StatusUIDetail.Error -> {
+                ErrorScreen(retryAction = onRetry)
+            }
+
+            is StatusUIDetail.Success -> {
+                DetailSiswaCard(
+                    siswa = statusUIDetail.satusiswa,
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                OutlinedButton(
+                    onClick = {
+                        deleteConfirmationRequired = true
+                    },
+                    shape = MaterialTheme.shapes.small,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(stringResource(R.string.delete))
+                }
+
+                if (deleteConfirmationRequired) {
+                    DeleteConfirmationDialog(
+                        onDeleteConfirm = {
+                            deleteConfirmationRequired = false
+                            onDelete()
+                        },
+                        onDeleteCancel = {
+                            deleteConfirmationRequired = false
+                        }
+                    )
+                }
+            }
+        }
+    }
+}
