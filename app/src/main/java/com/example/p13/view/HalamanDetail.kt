@@ -152,3 +152,63 @@ fun DetailSiswaBody(
         }
     }
 }
+
+@Composable
+fun DetailSiswaCard(
+    siswa: DataSiswa,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier,
+        elevation = CardDefaults.cardElevation(
+            defaultElevation = 4.dp
+        )
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(
+                    dimensionResource(id = R.dimen.padding_medium)
+                ),
+            verticalArrangement = Arrangement.spacedBy(
+                dimensionResource(id = R.dimen.padding_small)
+            )
+        ) {
+            DetailRow(
+                label = stringResource(R.string.nama),
+                value = siswa.nama
+            )
+
+            DetailRow(
+                label = stringResource(R.string.alamat),
+                value = siswa.alamat
+            )
+
+            DetailRow(
+                label = stringResource(R.string.telpon),
+                value = siswa.telpon
+            )
+        }
+    }
+}
+
+@Composable
+private fun DetailRow(
+    label: String,
+    value: String,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier.fillMaxWidth()
+    ) {
+        Text(
+            text = label,
+            fontWeight = FontWeight.Bold
+        )
+
+        Spacer(modifier = Modifier.weight(1f))
+
+        Text(text = value)
+    }
+}
+
